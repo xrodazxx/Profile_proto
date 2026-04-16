@@ -1,0 +1,114 @@
+syntax = "proto3";
+
+package profile;
+
+option go_package = "xrz.profile.v1;profilev1";
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+
+service ProfileService {
+  rpc GetProfile(GetProfileRequest) returns (GetProfileResponse);
+  rpc UpsertProfile(UpsertProfileRequest) returns (UpsertProfileResponse);
+
+  rpc GetInterests(GetInterestsRequest) returns (GetInterestsResponse);
+  rpc UpdateInterests(UpdateInterestsRequest) returns (UpdateInterestsResponse);
+
+  rpc GetPreferences(GetPreferencesRequest) returns (GetPreferencesResponse);
+  rpc UpdatePreferences(UpdatePreferencesRequest) returns (UpdatePreferencesResponse);
+}
+
+message Profile {
+  string user_id = 1;
+  string display_name = 2;
+  string email = 3;
+  string language = 4;
+  google.protobuf.Timestamp created_at = 5;
+  google.protobuf.Timestamp updated_at = 6;
+}
+
+message Interest {
+  string id = 1;
+  string user_id = 2;
+  string topic = 3;
+  int32 priority = 4;
+  google.protobuf.Timestamp created_at = 5;
+}
+
+message Preference {
+  string user_id = 1;
+  repeated string preferred_sources = 2;
+  repeated string preferred_categories = 3;
+  bool personalization_enabled = 4;
+  string language = 5;
+  google.protobuf.Timestamp updated_at = 6;
+}
+
+message ProfileInput {
+  string user_id = 1;
+  string display_name = 2;
+  string email = 3;
+  string language = 4;
+}
+
+message InterestInput {
+  string topic = 1;
+  int32 priority = 2;
+}
+
+message PreferenceInput {
+  repeated string preferred_sources = 1;
+  repeated string preferred_categories = 2;
+  bool personalization_enabled = 3;
+  string language = 4;
+}
+
+message GetProfileRequest {
+  string user_id = 1;
+}
+
+message GetProfileResponse {
+  Profile profile = 1;
+}
+
+message UpsertProfileRequest {
+  ProfileInput profile = 1;
+}
+
+message UpsertProfileResponse {
+  Profile profile = 1;
+}
+
+message GetInterestsRequest {
+  string user_id = 1;
+}
+
+message GetInterestsResponse {
+  repeated Interest items = 1;
+}
+
+message UpdateInterestsRequest {
+  string user_id = 1;
+  repeated InterestInput items = 2;
+}
+
+message UpdateInterestsResponse {
+  repeated Interest items = 1;
+}
+
+message GetPreferencesRequest {
+  string user_id = 1;
+}
+
+message GetPreferencesResponse {
+  Preference preferences = 1;
+}
+
+message UpdatePreferencesRequest {
+  string user_id = 1;
+  PreferenceInput preferences = 2;
+}
+
+message UpdatePreferencesResponse {
+  Preference preferences = 1;
+}

@@ -1,0 +1,8 @@
+version: "3"
+tasks:
+  generate:
+    aliases:
+      - gen
+    desc: "Generate code from proto files"
+    cmds:
+       - protoc -I proto proto/Profile/profile.proto --go_out=./gen/profile --go_opt=paths=source_relative --go-grpc_out=./gen/profile --go-grpc_opt=paths=source_relative
